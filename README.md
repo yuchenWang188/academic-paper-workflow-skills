@@ -1,33 +1,104 @@
-# PPT Skills
+# PPT-skills
 
-A reusable collection of agent skills for creating and rebuilding presentations from approved content and user-supplied PowerPoint templates.
+A reusable, source-grounded Agent Skills collection for academic literature presentations. The repository separates research evidence, figure handling, narrative planning, HTML production, quality assurance, and editable SVG/PowerPoint compatibility into focused Skills.
 
-## Included skills
+## Skill catalog
 
-| Skill | Purpose | Path |
-|---|---|---|
-| **PPT 模板复刻与结构化 SVG 生成** | Rebuild approved HTML slide decks using the supplied PPTX template, produce editable structured SVG slides, embed original research figures, and validate PowerPoint insertion/conversion behavior with honest evidence reporting. | [SKILL.md](skills/ppt-template-svg-reconstruction/SKILL.md) |
+| Stage | Skill | What it does | Path |
+|---|---|---|---|
+| 1 | **Paper Evidence Analysis** | Extracts a traceable research brief: problem, contributions, method, dataset, configurations, results, limitations, and source locations. | [SKILL.md](skills/paper-evidence-analysis/SKILL.md) |
+| 2 | **Academic Figure Audit** | Locates and extracts original paper figures, verifies tables, and creates an asset provenance manifest. | [SKILL.md](skills/academic-figure-audit/SKILL.md) |
+| 3 | **Literature Presentation Storyboard** | Turns paper evidence into a logical slide-by-slide execution plan with source figures, template mapping, transitions, and speaker notes. | [SKILL.md](skills/literature-presentation-storyboard/SKILL.md) |
+| 4 | **HTML Literature Deck** | Builds an offline-capable 16:9 HTML deck from an approved storyboard, with embedded assets, notes, and navigation. | [SKILL.md](skills/html-literature-deck/SKILL.md) |
+| 5 | **Presentation Quality Audit** | Audits and minimally repairs the HTML deck for factual accuracy, layout, interactions, assets, and responsiveness. | [SKILL.md](skills/presentation-quality-audit/SKILL.md) |
+| 6 | **PPT Template Reconstruction & Structured SVG** | Rebuilds approved slides using the supplied PPTX template, creates editable SVG, and validates PowerPoint insertion/conversion behavior. | [SKILL.md](skills/ppt-template-svg-reconstruction/SKILL.md) |
+
+## Recommended end-to-end workflow
+
+```text
+Paper PDF + Supplement
+        |
+        v
+[1] paper-evidence-analysis
+        |
+        +------> [2] academic-figure-audit
+        |                 |
+        v                 v
+[3] literature-presentation-storyboard
+        |
+        |  User approves the written execution plan
+        v
+[4] html-literature-deck
+        |
+        v
+[5] presentation-quality-audit
+        |
+        |  User confirms the HTML deck
+        v
+[6] ppt-template-svg-reconstruction
+        |
+        v
+Editable SVG package + PowerPoint compatibility report
+```
+
+The stages are modular. A user can invoke an individual Skill directly; the complete chain is recommended for a new paper presentation. Do not skip user approval gates when the user requests them, and do not advance to a later output format without authorization.
 
 ## Quick start
 
-1. Provide the confirmed HTML slide deck.
-2. Provide the current PowerPoint template (.pptx).
-3. Provide the paper PDF or original figure/data source if the HTML does not already contain the required original figures.
-4. Ask your agent to load skills/ppt-template-svg-reconstruction/SKILL.md.
-5. State the current output stage: execution plan, HTML, SVG, or PPTX. The Skill never assumes a later stage is authorized.
+### For a new paper presentation
 
-## Principles
+1. Upload the paper PDF and its supplement, if any.
+2. Upload the PPTX template if template-specific styling is required.
+3. Tell your agent to load the relevant Skills from this repository.
+4. Start with `paper-evidence-analysis` and `literature-presentation-storyboard`.
+5. Review and approve the written execution plan.
+6. Generate HTML, audit it, then create SVG only when requested.
 
-- Preserve the user's approved content, slide order, and supplied template.
-- Do not invent paper facts, experimental results, parameters, or figures.
-- Use editable native SVG text and one complete embedded image per original figure.
-- Measure the current template's actual page dimensions; never reuse dimensions from another project.
-- Distinguish browser preflight from Microsoft PowerPoint insertion and shape-conversion tests.
-- Report measured, unmeasured, and failed checks separately. Never claim a test that was not performed.
+### Prompt example
 
-## Source of truth
+See [examples/new-literature-presentation-request.md](examples/new-literature-presentation-request.md).
 
-The canonical Skill is maintained in the user's Notion workspace:
-[PPT模板复刻与结构化SVG生成](https://app.notion.com/p/43862c1460f981678e97f5b716d21f28)
+### Manual loading
 
-This repository contains a portable copy for use by other agents. Update the repository copy when the canonical Notion Skill changes.
+If the agent cannot install GitHub Skills directly, download the repository ZIP and provide the relevant `SKILL.md` file(s) to the agent. A compatible agent should load only the Skills relevant to the current stage.
+
+## Quality principles
+
+- **Evidence first:** paper facts must be traceable to the supplied PDF or supplement.
+- **No fabricated science:** never invent metrics, model configurations, datasets, figures, DOI values, or author conclusions.
+- **Original visuals:** use only original paper figures or verified extracts; preserve axes, legends, labels, units, and experimental conditions.
+- **Clear attribution:** distinguish author conclusions from presenter interpretation and suggestions.
+- **Template fidelity:** use the user's actual PPTX template as the visual authority; do not invent template page mappings.
+- **Progressive disclosure:** each Skill has a focused scope and can be loaded independently.
+- **Honest QA:** report pass, fail, not tested, and blocked separately. Never claim a PowerPoint or browser test that was not performed.
+
+## Compatibility and limitations
+
+- Skills are portable instruction packages, not standalone applications. The agent must have a compatible Skills loader and suitable file/PDF/browser/PowerPoint tools for the requested operation.
+- PowerPoint insertion-state and “Convert to Shape” validation requires real Microsoft PowerPoint. Browser or SVG-renderer previews are not substitutes.
+- HTML offline operation must be verified; it is not guaranteed merely because the file has an .html extension.
+- No repository-wide license has been selected. Check the repository owner's terms before redistributing or incorporating the Skills into another product.
+
+## Repository structure
+
+```text
+PPT-skills/
+├── README.md
+├── examples/
+│   └── new-literature-presentation-request.md
+├── evals/
+│   └── README.md
+└── skills/
+    ├── paper-evidence-analysis/
+    │   └── SKILL.md
+    ├── academic-figure-audit/
+    │   └── SKILL.md
+    ├── literature-presentation-storyboard/
+    │   └── SKILL.md
+    ├── html-literature-deck/
+    │   └── SKILL.md
+    ├── presentation-quality-audit/
+    │   └── SKILL.md
+    └── ppt-template-svg-reconstruction/
+        └── SKILL.md
+```

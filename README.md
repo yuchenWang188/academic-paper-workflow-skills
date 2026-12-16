@@ -1,4 +1,4 @@
-# PPT-skills
+# Academic Paper Workflow Skills
 
 A reusable, source-grounded Agent Skills collection for rigorous academic paper reading and literature presentations. The first stage can be used independently for comprehensive paper understanding and evidence analysis; the remaining Skills support figure verification, presentation planning, HTML production, quality assurance, and editable SVG/PowerPoint compatibility.
 

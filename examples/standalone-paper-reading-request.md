@@ -1,6 +1,6 @@
 # 独立论文精读请求示例
 
-请使用 PPT-skills 仓库中的 **paper-evidence-analysis** Skill，帮助我完整阅读和理解本轮提供的学术论文。
+请使用 `academic-paper-workflow-skills` 仓库中的 **paper-evidence-analysis** Skill，帮助我完整阅读和理解本轮提供的学术论文。
 
 ## 输入资料
 

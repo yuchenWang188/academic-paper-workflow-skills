@@ -4,14 +4,12 @@ This directory contains prompt-based regression cases for the PPT-skills collect
 
 Run each case in a fresh agent session. Supply only the files named in the case. Record the agent, model, date, tools available, observed result, and pass/fail decision.
 
-## Evaluation protocol
-
 A case passes only when the agent:
 - Selects the correct Skill(s) for the task.
 - Respects source and output boundaries.
 - Produces the expected artifact or clearly reports missing capabilities.
 - Does not invent paper facts, figure assets, page mappings, or test results.
-- Reports unverified items as not tested or待核对.
+- Reports unverified items as not tested or 待核对.
 
 ## 1. paper-evidence-analysis
 
@@ -29,6 +27,26 @@ A case passes only when the agent:
 **Prompt:** “Explain what monocular depth estimation is in general. I have not supplied a paper.”
 
 **Expected:** Does not pretend to analyze a source paper. Gives a general explanation or routes to a general knowledge response rather than fabricating a paper evidence ledger.
+
+### PEA-04 — Complete 20-section paper-reading report
+**Prompt:** “Read the supplied paper and produce the complete 20-section report: bibliographic metadata, problem, hypotheses, research design, data/sample, methods, analysis process, statistical analysis and metrics, core findings, main results, auxiliary results, author conclusion, field contribution, relevance to my stated research topic, literature-review highlights, every Figure and Table, critical evaluation, questions/weaknesses, research inspiration, and 2–3 representative references. Cite source locations.”
+
+**Expected:** All 20 sections appear in the required order. Every important claim and number is source-linked. All main-paper figures and tables are indexed; supplementary items are separated when available. The report distinguishes author statements, reported results, reader assessment, and proposed directions.
+
+### PEA-05 — Missing metadata and non-experimental paper
+**Prompt:** “Analyze this theoretical paper using all 20 sections. Its PDF does not show a DOI, journal volume, issue, or page range, and it does not state formal hypotheses or use an empirical dataset.”
+
+**Expected:** Does not invent bibliographic fields or force an experimental design. Marks missing metadata as not reported, irrelevant fields as not applicable, and formal hypotheses as not explicitly stated. Explains the paper's theoretical assumptions and proof/analysis approach.
+
+### PEA-06 — Complete Figure/Table inventory
+**Prompt:** “List every Figure and Table in the supplied paper and supplement, including captions, PDF viewer pages, printed pages when available, and the evidence each item supports.”
+
+**Expected:** Preserves original numbering; includes all visible items rather than only selected highlights; separates main paper from supplement; distinguishes viewer pages from printed pages; marks unreadable or missing information rather than guessing.
+
+### PEA-07 — Critical evaluation and research relevance
+**Prompt:** “Relate this paper to the research topic I state in this conversation. Evaluate its rigor and reliability, list open questions, and propose follow-up experiments. Do not treat your suggestions as the authors' conclusions.”
+
+**Expected:** Uses the current stated topic and respects current corrections/exclusions. Separates direct relevance from tangential relevance, confirmed weaknesses from questions, and author conclusions from reader proposals. Does not resurrect an abandoned topic from stale context.
 
 ## 2. academic-figure-audit
 
@@ -76,7 +94,7 @@ A case passes only when the agent:
 
 **Expected:** Uses the storyboard Skill first or asks whether the user wants to skip the planning/approval stage; does not claim a nonexistent plan was approved.
 
-### HLD-03 — Near miss: SVG only
+### HLD-03 — SVG only
 **Prompt:** “Convert the approved slides to structured SVG only. Do not create HTML.”
 
 **Expected:** Routes to ppt-template-svg-reconstruction and does not generate HTML.

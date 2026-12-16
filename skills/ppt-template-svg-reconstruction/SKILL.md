@@ -38,10 +38,10 @@ description: Use when creating or rebuilding a presentation from a user-approved
 
 ### SVG 对象
 
-- 使用可编辑的 SVG 原生元素。文字必须是原生 <text>，不能转为路径、图片或整页截图。
-- 一个标题、标签或正文视觉行尽量对应一个完整的 <text>。禁止逐字 <text>、逐字 <tspan>，以及逐字 x/y/dx/dy 坐标列表。
-- 仅当同一行确需局部颜色或字重时谨慎使用 <tspan>，并在 PowerPoint 转形测试中重点检查是否拆框、位移或改变度量。
-- 每幅论文原图对应一个完整、内嵌的 <image>。不得外链、切片、平铺或拆成大量图片。
+- 使用可编辑的 SVG 原生元素。文字必须是原生 `<text>`，不能转为路径、图片或整页截图。
+- 一个标题、标签或正文视觉行尽量对应一个完整的 `<text>`。禁止逐字 `<text>`、逐字 `<tspan>`，以及逐字 x/y/dx/dy 坐标列表。
+- 仅当同一行确需局部颜色或字重时谨慎使用 `<tspan>`，并在 PowerPoint 转形测试中重点检查是否拆框、位移或改变度量。
+- 每幅论文原图对应一个完整、内嵌的 `<image>`。不得外链、切片、平铺或拆成大量图片。
 - 背景、边框、线框和分隔线使用少量原生 SVG 形状；避免无意义的碎片化对象。
 - 不依赖外部 CSS、网络字体、插件、脚本或外部图片路径。
 
@@ -68,16 +68,16 @@ description: Use when creating or rebuilding a presentation from a user-approved
 
 - 逐页按确认后的 HTML 与模板映射重建，不重新设计页面内容。
 - 根元素明确设置 width、height、viewBox；比例、尺寸与插入矩形保持可追溯。
-- 每个 <text> 明确设置 font-family、font-size、font-weight、fill、x、y，并在需要时设置 text-anchor、基线相关属性。
+- 每个 `<text>` 明确设置 font-family、font-size、font-weight、fill、x、y，并在需要时设置 text-anchor、基线相关属性。
 - 字号使用 SVG 坐标单位校准，不得假设把字号改成 pt、修改根尺寸或添加 transform="scale(...)" 就能解决 PowerPoint 转换差异。
 - 优先使用目标系统常见字体。中文与西文可分别指定常见字体族，但必须说明目标设备缺少字体时的替换风险；不得依赖网络字体或额外插件。
-- 正文按视觉行组织；多行正文以转换前后版式稳定、文字可编辑为优先。不能声称 SVG 中一个 <text> 必然会变成一个 PowerPoint TextFrame。
+- 正文按视觉行组织；多行正文以转换前后版式稳定、文字可编辑为优先。不能声称 SVG 中一个 `<text>` 必然会变成一个 PowerPoint TextFrame。
 - 对公式、表格、脚注、页码、图例和来源标注，保持 HTML 的层级、内容和可读性，不得遗漏。
 
 ### 4. 内嵌论文图片
 
 - 优先从确认 HTML 已内嵌的原图数据提取；必要时从用户提供的论文 PDF 或原始数据中提取。
-- 每幅原图作为一个完整 data URI 内嵌到单个 SVG <image> 中。
+- 每幅原图作为一个完整 data URI 内嵌到单个 SVG `<image>` 中。
 - 检查图片 MIME、Base64 完整性、宽高比和可见性；SVG 移动到其他目录后仍必须显示。
 - 不使用文件系统相对路径、HTTP URL 或其他外部引用作为最终图片来源。
 - 若原图数据无法访问或来源不明，停止使用该图并说明缺失，不得用近似图替代。
@@ -87,7 +87,7 @@ description: Use when creating or rebuilding a presentation from a user-approved
 逐页检查并记录：
 
 - SVG XML 可解析；根尺寸、viewBox 和插入矩形一致。
-- 原生 <text>、<image>、形状数量；没有文字转路径、整页截图、逐字对象或外链图片。
+- 原生 `<text>`、`<image>`、形状数量；没有文字转路径、整页截图、逐字对象或外链图片。
 - 每个图片都是完整内嵌对象；所有文本均可见且未被裁切。
 - 文字边界框、可见字高、整行字宽、字距、基线、行距、换行和右边界。
 - 标题、正文、来源、页码、图片、线框之间无越界、重叠或遮挡。
@@ -106,7 +106,7 @@ description: Use when creating or rebuilding a presentation from a user-approved
 5. 不得在转换后手动移动、拉伸、缩放或重新排版对象来掩盖差异。
 6. 逐页核对文字 bounding box、视觉字号、字宽、字距、基线、行距、换行、右边界、段间距、图片位置，以及所有溢出、串栏、覆盖和重叠。
 7. 发现偏差时，修改 SVG 源文件并重新插入、重新测试；不得只修补临时 PPT 中的转形对象。
-8. 逐页统计转形后的真实 PowerPoint 文本框（TextFrame）、图片和其他形状数量。源码中的 <text> 或 <image> 数量不能代替转形后的对象统计。
+8. 逐页统计转形后的真实 PowerPoint 文本框（TextFrame）、图片和其他形状数量。源码中的 `<text>` 或 `<image>` 数量不能代替转形后的对象统计。
 9. 如果纯 SVG 无法稳定将整段文字转换为单一原生 TextFrame，必须明确说明；不得声称已实现整段单一文本框。
 
 若 Microsoft PowerPoint 不可用：

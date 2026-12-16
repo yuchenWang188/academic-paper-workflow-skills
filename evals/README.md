@@ -1,6 +1,6 @@
 # Skill Evaluation Set
 
-This directory contains prompt-based regression cases for the PPT-skills collection. These are evaluation prompts and expected behaviors, not claims that the Skills have already passed runtime testing.
+This directory contains prompt-based regression cases for the Academic Paper Workflow Skills collection. These are evaluation prompts and expected behaviors, not claims that the Skills have already passed runtime testing.
 
 Run each case in a fresh agent session. Supply only the files named in the case. Record the agent, model, date, tools available, observed result, and pass/fail decision.
 

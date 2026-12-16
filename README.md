@@ -88,7 +88,7 @@ If the agent cannot install GitHub Skills directly, download the repository ZIP 
 - Complete figure/table indexing requires access to the full paper and, when relevant, its supplement.
 - PowerPoint insertion-state and “Convert to Shape” validation requires real Microsoft PowerPoint. Browser or SVG-renderer previews are not substitutes.
 - HTML offline operation must be verified; it is not guaranteed merely because the file has an .html extension.
-- No repository-wide license has been selected. Check the repository owner's terms before redistributing or incorporating the Skills into another product.
+- **License:** This repository is licensed under the [MIT License](LICENSE). Third-party materials, if any, remain subject to their respective licenses and terms.
 
 ## Repository structure
 

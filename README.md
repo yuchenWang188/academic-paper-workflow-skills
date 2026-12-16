@@ -15,7 +15,7 @@ A reusable, source-grounded Agent Skills collection for rigorous academic paper 
 
 ## Recommended end-to-end workflow
 
-\`\`\`text
+```text
 Paper PDF + Supplement
         |
         v
@@ -39,7 +39,7 @@ Paper PDF + Supplement
         |
         v
 Editable SVG package + PowerPoint compatibility report
-\`\`\`
+```
 
 The stages are modular. A user can invoke an individual Skill directly; the complete chain is recommended for a new paper presentation. Do not skip user approval gates when the user requests them, and do not advance to a later output format without authorization.
 
